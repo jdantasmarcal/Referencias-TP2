@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencial teórico · Visão Computacional e Design Inverso na PCL</title>
+<style>
+  :root {
+    --azul: #0a3a9a;
+    --azul-claro: #e8eef9;
+    --texto: #1d1d1b;
+    --suave: #55554f;
+    --linha: #dcdcd6;
+    --fundo: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --azul: #8fb0ff;
+      --azul-claro: #1b2540;
+      --texto: #ececea;
+      --suave: #b4b4ae;
+      --linha: #3a3a36;
+      --fundo: #141413;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 18px 48px; }
+  header { border-bottom: 3px solid var(--azul); padding-bottom: 16px; margin-bottom: 8px; }
+  .rotulo {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--azul); margin-bottom: 6px;
+  }
+  h1 { font-size: 23px; line-height: 1.3; margin: 0 0 10px; }
+  .autores { margin: 0 0 4px; font-weight: 600; font-size: 15px; }
+  .inst { margin: 0; color: var(--suave); font-size: 14px; }
+  nav { margin: 18px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a {
+    font-size: 14px; text-decoration: none; color: var(--azul);
+    background: var(--azul-claro); padding: 6px 11px; border-radius: 999px;
+  }
+  section { margin-top: 30px; }
+  h2 {
+    font-size: 19px; margin: 0 0 6px; color: var(--azul);
+    scroll-margin-top: 12px;
+  }
+  .contexto { margin: 0 0 12px; color: var(--suave); font-size: 16px; }
+  ol.refs { list-style: none; margin: 0; padding: 0; }
+  ol.refs li {
+    border-left: 3px solid var(--linha); padding: 4px 0 4px 14px; margin: 0 0 16px;
+  }
+  .ref { margin: 0; font-size: 15.5px; }
+  .ref a { color: var(--azul); word-break: break-word; }
+  .porque { margin: 4px 0 0; font-size: 15px; color: var(--suave); }
+  footer {
+    margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--linha);
+    font-size: 13.5px; color: var(--suave);
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="rotulo">Referencial teórico</span>
+    <h1>Avaliação Implementação de Visão Computacional e Design Inverso na Caracterização e Predição de Propriedades da Poli(ε-caprolactona)</h1>
+    <p class="autores">João Pedro D. Marçal, Giovanna M. R. Otero, Gabriel F. S. Brito, Brenno A. S. Neto, Fabricio Machado</p>
+    <p class="inst">Laboratório de Desenvolvimento de Processos Químicos (LDPQ), Instituto de Química, Universidade de Brasília</p>
+  </header>
+
+  <nav aria-label="Temas">
+    <a href="#pcl">PCL</a>
+    <a href="#mlp">Esferulitos e MLP</a>
+    <a href="#visao">Visão computacional</a>
+    <a href="#ml">Aprendizado de máquina</a>
+    <a href="#inverso">Design inverso</a>
+  </nav>
+
+  <section id="pcl">
+    <h2>1. Poli(ε-caprolactona): síntese e aplicações</h2>
+    <p class="contexto">A PCL é um poliéster biodegradável obtido principalmente por polimerização por abertura de anel (ROP) da ε-caprolactona. O catalisador e as condições de síntese definem massa molar e dispersidade.</p>
+    <ol class="refs">
+      <li>
+        <p class="ref">LABET, M.; THIELEMANS, W. Synthesis of polycaprolactone: a review. <em>Chemical Society Reviews</em>, v. 38, n. 12, p. 3484–3504, 2009. <a href="https://doi.org/10.1039/b820162p">doi:10.1039/b820162p</a></p>
+        <p class="porque">Revisão das rotas de síntese e dos sistemas catalíticos da ROP da ε-caprolactona, incluindo catalisadores metálicos.</p>
+      </li>
+      <li>
+        <p class="ref">WOODRUFF, M. A.; HUTMACHER, D. W. The return of a forgotten polymer—Polycaprolactone in the 21st century. <em>Progress in Polymer Science</em>, v. 35, n. 10, p. 1217–1256, 2010. <a href="https://doi.org/10.1016/j.progpolymsci.2010.04.002">doi:10.1016/j.progpolymsci.2010.04.002</a></p>
+        <p class="porque">Propriedades da PCL e suas aplicações em biomateriais, liberação de fármacos e engenharia de tecidos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="mlp">
+    <h2>2. Esferulitos e microscopia de luz polarizada</h2>
+    <p class="contexto">Ao cristalizar, a PCL forma esferulitos. Por serem birrefringentes, eles aparecem na microscopia de luz polarizada (MLP), e sua morfologia se relaciona com a cristalinidade e as propriedades térmicas.</p>
+    <ol class="refs">
+      <li>
+        <p class="ref">CRIST, B.; SCHULTZ, J. M. Polymer spherulites: a critical review. <em>Progress in Polymer Science</em>, v. 56, p. 1–63, 2016.</p>
+        <p class="porque">Revisão sobre crescimento, ramificação e torção dos cristais em esferulitos poliméricos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="visao">
+    <h2>3. Visão computacional aplicada a microestruturas</h2>
+    <p class="contexto">A visão computacional converte imagens em descritores numéricos, como textura, intensidade e morfologia, que podem ser usados em modelos de predição.</p>
+    <ol class="refs">
+      <li>
+        <p class="ref">HARALICK, R. M.; SHANMUGAM, K.; DINSTEIN, I. Textural features for image classification. <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, v. SMC-3, n. 6, p. 610–621, 1973. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a></p>
+        <p class="porque">Origem dos descritores de textura GLCM usados no pipeline deste trabalho.</p>
+      </li>
+      <li>
+        <p class="ref">DECOST, B. L.; HOLM, E. A. A computer vision approach for automated analysis and classification of microstructural image data. <em>Computational Materials Science</em>, v. 110, p. 126–133, 2015.</p>
+        <p class="porque">Mostra que impressões digitais extraídas de micrografias permitem classificar microestruturas automaticamente.</p>
+      </li>
+      <li>
+        <p class="ref">HOLM, E. A. et al. Overview: computer vision and machine learning for microstructural characterization and analysis. <em>Metallurgical and Materials Transactions A</em>, v. 51, 2020. <a href="https://doi.org/10.1007/s11661-020-06008-4">doi:10.1007/s11661-020-06008-4</a></p>
+        <p class="porque">Panorama das tarefas de visão computacional em materiais: classificação, segmentação e detecção de objetos.</p>
+      </li>
+      <li>
+        <p class="ref">REDMON, J.; DIVVALA, S.; GIRSHICK, R.; FARHADI, A. You Only Look Once: unified, real-time object detection. In: <em>IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 2016, p. 779–788. <a href="https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html">Acesso aberto (CVF)</a></p>
+        <p class="porque">Arquitetura YOLO, proposta como próximo passo para detectar esferulitos individualmente.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="ml">
+    <h2>4. Aprendizado de máquina com poucos dados</h2>
+    <p class="contexto">Conjuntos de dados de materiais costumam ser pequenos. Modelos regularizados, validação cruzada e testes de permutação reduzem o risco de conclusões espúrias.</p>
+    <ol class="refs">
+      <li>
+        <p class="ref">HOERL, A. E.; KENNARD, R. W. Ridge regression: biased estimation for nonorthogonal problems. <em>Technometrics</em>, v. 12, n. 1, p. 55–67, 1970. <a href="https://www.jstor.org/stable/1267351">JSTOR 1267351</a></p>
+        <p class="porque">Fundamento da regressão Ridge, o modelo regularizado usado neste trabalho.</p>
+      </li>
+      <li>
+        <p class="ref">ZHANG, Y.; LING, C. A strategy to apply machine learning to small datasets in materials science. <em>npj Computational Materials</em>, v. 4, art. 25, 2018. <a href="https://doi.org/10.1038/s41524-018-0081-z">doi:10.1038/s41524-018-0081-z</a></p>
+        <p class="porque">Discute como o tamanho do conjunto de dados limita a capacidade preditiva dos modelos em materiais.</p>
+      </li>
+      <li>
+        <p class="ref">OJALA, M.; GARRIGA, G. C. Permutation tests for studying classifier performance. <em>Journal of Machine Learning Research</em>, v. 11, p. 1833–1863, 2010. <a href="https://www.jmlr.org/papers/v11/ojala10a.html">JMLR</a></p>
+        <p class="porque">Base dos testes de permutação, incluindo a permutação restrita dentro de grupos usada para controlar o efeito do catalisador.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="inverso">
+    <h2>5. Design inverso</h2>
+    <p class="contexto">No design inverso, parte-se da propriedade desejada e busca-se a estrutura ou a condição de síntese que a produz.</p>
+    <ol class="refs">
+      <li>
+        <p class="ref">SANCHEZ-LENGELING, B.; ASPURU-GUZIK, A. Inverse molecular design using machine learning: generative models for matter engineering. <em>Science</em>, v. 361, n. 6400, p. 360–365, 2018. <a href="https://doi.org/10.1126/science.aat2663">doi:10.1126/science.aat2663</a></p>
+        <p class="porque">Revisão dos métodos de design inverso baseados em aprendizado de máquina.</p>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    Trabalho apresentado em dezembro de 2026. Referências no formato ABNT.
+  </footer>
+</main>
+</body>
+</html>
